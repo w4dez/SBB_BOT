@@ -5,7 +5,7 @@ Telegram bot that warns you in the morning when your train or bus is late or can
 ## Start it
 
 1. Get a token from [@BotFather](https://t.me/BotFather).
-2. Copy `.env.example` to `.env` and put your token in it. Never upload `.env`.
+2. Put it in `BOT_TOKEN` at the top of `main.py`.
 3. Run:
 
 ```
@@ -21,10 +21,9 @@ The bot only works while `main.py` is running.
 
 GitHub starts the bot at 06:17 Swiss time, Monday to Friday, and stops it 100 minutes later.
 
-1. In the repository open Settings > Secrets and variables > Actions. Add a secret `BOT_TOKEN` with your token.
-2. Open the Actions tab, choose "Morning check" and press "Run workflow".
-3. When it is running, send `/start` to your bot. It answers with your chat ID.
-4. Add a second secret `CHAT_ID` with that number.
+1. Open the Actions tab, choose "Morning check" and press "Run workflow".
+2. When it is running, send `/start` to your bot. It answers with your chat ID.
+3. Open Settings > Secrets and variables > Actions and add a secret `CHAT_ID` with that number.
 
 "Run workflow" also starts the bot for a test at any time of day. Don't run `main.py` on your computer at the same time: Telegram allows only one running copy per token.
 

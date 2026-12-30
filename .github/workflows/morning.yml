@@ -28,5 +28,4 @@ jobs:
       # Stop after 100 minutes. 124 is the normal exit code for "time is up".
       - run: timeout 100m python main.py || [ $? -eq 124 ]
         env:
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}

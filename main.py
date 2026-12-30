@@ -1,6 +1,5 @@
 import asyncio
 import os
-import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -8,11 +7,12 @@ from zoneinfo import ZoneInfo
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command
 from aiogram.types import KeyboardButton, Message, ReplyKeyboardMarkup
-from dotenv import load_dotenv
 
 from trains import describe, find_station, get_departures
 
 # ---------- Settings: change these to fit your week ----------
+
+BOT_TOKEN = "9211225074:AAEujytO9Wi_X68Dfgy7JZReESG1GwbY3DY"  # from @BotFather
 
 # Days: 0 = Monday, 1 = Tuesday, 2 = Wednesday, 3 = Thursday, 4 = Friday
 CONNECTIONS = [
@@ -158,11 +158,7 @@ async def morning_check(bot):
 
 
 async def main():
-    load_dotenv()  # reads the .env file
-    token = os.getenv("BOT_TOKEN")
-    if not token:
-        sys.exit("BOT_TOKEN is missing. See 'Start it' in README.md.")
-    bot = Bot(token=token)
+    bot = Bot(token=BOT_TOKEN)
     checker = asyncio.create_task(morning_check(bot))
     await dp.start_polling(bot)
     checker.cancel()
