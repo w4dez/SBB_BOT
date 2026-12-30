@@ -8,7 +8,8 @@ from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command
 from aiogram.types import KeyboardButton, Message, ReplyKeyboardMarkup
 
-from trains import describe, find_station, get_departures
+from search import search
+from trains import describe, get_departures
 
 # ---------- Settings: change these to fit your week ----------
 
@@ -29,8 +30,8 @@ CHATS_FILE = Path(__file__).with_name("chats.txt")  # who gets the morning alert
 
 HELP = (
     "I watch your morning connections and write to you if one is late or cancelled.\n\n"
-    "/now - today's connection, from this moment\n"
-    "Or type any connection, for example: Cham - Luzern"
+    "/now - your saved connections, from this moment\n"
+    "Or type any connection in Switzerland, for example: Cham - Luzern"
 )
 
 dp = Dispatcher()
@@ -82,28 +83,18 @@ async def handle_start(message: Message):
 
 @dp.message(Command("now"))
 async def handle_now(message: Message):
-    today = datetime.now(SWISS_TIME).weekday()
-    todays = [c for c in CONNECTIONS if today in c["days"]]
-    # Nothing planned today (weekend)? Then show all of them.
-    for connection in todays or CONNECTIONS:
+    for connection in CONNECTIONS:
         await message.answer(await next_departures(connection["from"], connection["to"]))
 
 
-@dp.message(F.text.contains(" - "))
-async def handle_connection(message: Message):
-    start_text, end_text = message.text.split(" - ", 1)
+@dp.message(F.text)
+async def handle_search(message: Message):
     try:
-        start = await asyncio.to_thread(find_station, start_text)
-        end = await asyncio.to_thread(find_station, end_text)
+        answer = await asyncio.to_thread(search, message.text)
     except Exception as error:
         print("Timetable problem:", error)
-        await message.answer("I can't reach the timetable right now. Please try again in a minute.")
-        return
-
-    if start is None or end is None:
-        await message.answer("I don't know one of these stations. Please check the spelling.")
-        return
-    await message.answer(await next_departures(start, end))
+        answer = "I can't reach the timetable right now. Please try again in a minute."
+    await message.answer(answer)
 
 
 @dp.message()

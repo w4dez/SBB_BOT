@@ -31,8 +31,8 @@ GitHub sometimes starts late, and it turns the schedule off after 60 days withou
 
 ## Use it
 
-- `/now` shows today's connection from this moment. Works at any time of day. On days without a connection it shows all of them.
-- Type any direct connection, for example `Cham - Luzern`.
+- `/now` shows your saved connections from this moment, on any day and at any time.
+- Type any connection in Switzerland, for example `Cham - Lugano`. Trips with changes work too. If a station name is wrong, the bot tells you.
 - Alerts come by themselves, starting 30 minutes before departure, and only when something changes.
 
 To change your connections, edit `CONNECTIONS` at the top of `main.py`.
@@ -41,4 +41,6 @@ To change your connections, edit `CONNECTIONS` at the top of `main.py`.
 
 - `main.py`: the Telegram bot and the morning check
 - `trains.py`: asks transport.opendata.ch for departures
+- `search.py`: searches any connection you type
+- `test_bot.py`: tests the search with good and bad input. Run `python3 test_bot.py`
 - `.github/workflows/morning.yml`: tells GitHub when to run the bot
