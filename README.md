@@ -17,6 +17,19 @@ python main.py
 
 The bot only works while `main.py` is running.
 
+## Let GitHub run it every morning
+
+GitHub starts the bot at 06:17 Swiss time, Monday to Friday, and stops it 100 minutes later.
+
+1. In the repository open Settings > Secrets and variables > Actions. Add a secret `BOT_TOKEN` with your token.
+2. Open the Actions tab, choose "Morning check" and press "Run workflow".
+3. When it is running, send `/start` to your bot. It answers with your chat ID.
+4. Add a second secret `CHAT_ID` with that number.
+
+"Run workflow" also starts the bot for a test at any time of day. Don't run `main.py` on your computer at the same time: Telegram allows only one running copy per token.
+
+GitHub sometimes starts late, and it turns the schedule off after 60 days without changes in the repository. You can turn it on again in the Actions tab.
+
 ## Use it
 
 - `/now` shows today's connection from this moment. Works at any time of day. On days without a connection it shows all of them.
@@ -29,3 +42,4 @@ To change your connections, edit `CONNECTIONS` at the top of `main.py`.
 
 - `main.py`: the Telegram bot and the morning check
 - `trains.py`: asks transport.opendata.ch for departures
+- `.github/workflows/morning.yml`: tells GitHub when to run the bot

@@ -1,5 +1,6 @@
 import asyncio
 import os
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -36,9 +37,14 @@ dp = Dispatcher()
 
 
 def load_chats():
+    chats = []
     if CHATS_FILE.exists():
-        return CHATS_FILE.read_text().split()
-    return []
+        chats = CHATS_FILE.read_text().split()
+    # On GitHub no file is kept between runs, so your chat comes from a setting there
+    chat_id = os.getenv("CHAT_ID")
+    if chat_id and chat_id not in chats:
+        chats.append(chat_id)
+    return chats
 
 
 async def next_departures(start, end):
@@ -71,7 +77,7 @@ async def handle_start(message: Message):
     for connection in CONNECTIONS:
         buttons.append([KeyboardButton(text=f"{connection['from']} - {connection['to']}")])
     keyboard = ReplyKeyboardMarkup(keyboard=buttons, resize_keyboard=True)
-    await message.answer(HELP, reply_markup=keyboard)
+    await message.answer(f"{HELP}\n\nYour chat ID: {chat_id}", reply_markup=keyboard)
 
 
 @dp.message(Command("now"))
@@ -155,8 +161,7 @@ async def main():
     load_dotenv()  # reads the .env file
     token = os.getenv("BOT_TOKEN")
     if not token:
-        print("BOT_TOKEN is missing. Copy .env.example to .env and put your token in it.")
-        return
+        sys.exit("BOT_TOKEN is missing. See 'Start it' in README.md.")
     bot = Bot(token=token)
     checker = asyncio.create_task(morning_check(bot))
     await dp.start_polling(bot)

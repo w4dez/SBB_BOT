@@ -1,0 +1,32 @@
+name: Morning check
+
+on:
+  schedule:
+    # 06:17, Monday to Friday. Early, because GitHub sometimes starts late.
+    - cron: "17 6 * * 1-5"
+      timezone: "Europe/Zurich"
+  workflow_dispatch: # adds the "Run workflow" button for tests
+
+permissions:
+  contents: read
+
+# Never run two bots at once: a new run stops the old one
+concurrency:
+  group: bot
+  cancel-in-progress: true
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      # Stop after 100 minutes. 124 is the normal exit code for "time is up".
+      - run: timeout 100m python main.py || [ $? -eq 124 ]
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
